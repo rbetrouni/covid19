@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_export_air_quality",
+  "source_file": "sas_export.sas",
+  "source_blob_sha": "e9d3dc62ae1587255a0dc09fba2c848e5deb52c5",
+  "source_commit": "bb2afbd3547093ddb61786199ed85a196470d620",
+  "notes": "PROC EXPORT to CSV unchanged apart from a relative OUTFILE; WORK.AIR_QUALITY built from the first 20 rows of the repo CSV; a data _null_ step echoes the written file."
+}

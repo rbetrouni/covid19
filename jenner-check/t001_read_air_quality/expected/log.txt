@@ -1,0 +1,67 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          libname covid19 ".";
+NOTE: Libref COVID19 was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_8dcbd4449b5b45c5af2de007881c5d25
+5
+6               /**********************************************************************
+7               *   PRODUCT:   SAS
+8               *   VERSION:   9.4
+9               *   CREATOR:   External File Interface
+10              *   DATE:      09MAR20
+11              *   DESC:      Generated SAS Datastep Code
+12              *   TEMPLATE SOURCE:  (None Specified.)
+13              ***********************************************************************/
+14               data WORK.air_quality    ;
+15                %let _EFIERR_ = 0; /* set the ERROR detection macro variable */
+16                infile datalines delimiter='09'x MISSOVER DSD lrecl=32767 ;
+17                   informat VAR1 best32. ;
+18                   informat VAR2 $18. ;
+19                   informat VAR3 best32. ;
+20                   informat VAR4 best32. ;
+21                   format VAR1 best12. ;
+22                   format VAR2 $18. ;
+23                   format VAR3 best12. ;
+24                   format VAR4 best12. ;
+25                input
+26                            VAR1
+27                            VAR2 $
+28                            VAR3
+29                            VAR4
+30                ;
+31                if _ERROR_ then call symputx('_EFIERR_',1);  /* set ERROR detection macro variable */
+32         datalines;
+53         ;
+54         run;
+
+NOTE: The data set WORK.AIR_QUALITY has 20 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+55
+56         data covid19.air_quality;
+57          set air_quality;
+58         run;
+
+NOTE: There were 20 observations read from the data set WORK.AIR_QUALITY.
+NOTE: The data set COVID19.AIR_QUALITY has 20 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+59
+60         proc print data=covid19.air_quality;
+61         run;
+
+NOTE: There were 20 observations read from the data set COVID19.AIR_QUALITY.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

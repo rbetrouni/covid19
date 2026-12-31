@@ -1,0 +1,110 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          data WORK.AIR_QUALITY;
+5           infile datalines dsd;
+6           length VAR1 8 VAR2 $18 VAR3 8 VAR4 8;
+7           input VAR1 VAR2 $ VAR3 VAR4;
+8          datalines;
+29         ;
+30         run;
+
+NOTE: The data set WORK.AIR_QUALITY has 20 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+31
+32         PROC EXPORT DATA= WORK.AIR_QUALITY
+33                     OUTFILE= "air_quality_exported_from_sas.csv"
+34                     DBMS=CSV REPLACE;
+35              PUTNAMES=YES;
+36         RUN;
+37         /**********************************************************************
+38         *   PRODUCT:   SAS
+39         *   VERSION:   9.4
+40         *   CREATOR:   External File Interface
+41         *   DATE:      01JAN20
+42         *   DESC:      Generated SAS Datastep Code
+43         *   TEMPLATE SOURCE:  (None Specified.)
+44         ***********************************************************************/
+45            data _null_;
+46            %let _EFIERR_ = 0; /* set the ERROR detection macro variable */
+47            %let _EFIREC_ = 0;     /* clear export record count macro variable */
+48            file 'air_quality_exported_from_sas.csv' delimiter=',' DSD DROPOVER lrecl=32767;
+49            if _n_ = 1 then        /* write column names or labels */
+50             do;
+51               put
+52                  "VAR1"
+53               ','
+54                  "VAR2"
+55               ','
+56                  "VAR3"
+57               ','
+58                  "VAR4"
+59               ;
+60             end;
+61           set WORK.AIR_QUALITY end=EFIEOD;
+62               format VAR1 best12. ;
+63               format VAR2 $18. ;
+64               format VAR3 best12. ;
+65               format VAR4 best12. ;
+66             do;
+67               EFIOUT + 1;
+68               put VAR1 @;
+69               put VAR2 $ @;
+70               put VAR3 @;
+71               put VAR4 ;
+72               ;
+73             end;
+74            if _ERROR_ then call symputx('_EFIERR_',1);  /* set ERROR detection macro variable */
+75            if EFIEOD then call symputx('_EFIREC_',EFIOUT);
+76            run;
+NOTE: 21 records were written to the file 'air_quality_exported_from_sas.csv'.
+      The minimum record length was 16.
+      The maximum record length was 33.
+NOTE: There were 20 observations read from the data set WORK.AIR_QUALITY.
+20 records created in air_quality_exported_from_sas.csv from WORK.AIR_QUALITY.
+NOTE: "air_quality_exported_from_sas.csv" file was successfully created.
+NOTE: PROCEDURE EXPORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+77
+78         data _null_;
+79          infile "air_quality_exported_from_sas.csv";
+80          input;
+81          put _infile_;
+82         run;
+NOTE: Reading from file 'air_quality_exported_from_sas.csv' (air_quality_exported_from_sas.csv)
+VAR1,VAR2,VAR3,VAR4
+1,Afghanistan,93.45,168.83
+2,Myanmar,92.54,168.16
+3,Mongolia,92.45,170.05
+4,Ghana,89.2,160
+5,Lebanon,88.37,157.8
+6,Nigeria,87.63,156.63
+7,Vietnam,86.47,154.89
+8,Monaco,86.33,157.83
+9,Bangladesh,86.21,154.51
+10,Egypt,85.65,152.79
+11,Nepal,84.77,150.98
+12,Peru,84.13,150.32
+13,China,80.77,146.39
+14,North Macedonia,80.23,146.17
+15,Cambodia,79.5,140.79
+16,Ethiopia,79.19,139.57
+17,India,78.87,139.31
+18,Iraq,78.83,139.07
+19,Azerbaijan,78.12,137.71
+20,Dominican Republic,77.9,137.15
+
+NOTE: 21 records were read from the infile 'air_quality_exported_from_sas.csv'.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

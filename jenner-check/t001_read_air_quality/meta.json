@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_read_air_quality",
+  "source_file": "read_air_quality.sas",
+  "source_blob_sha": "fd38b207e1d51269a0c33b74ee86d4e6c03a0ba7",
+  "source_commit": "bb2afbd3547093ddb61786199ed85a196470d620",
+  "notes": "Generated EFI import step; infile path swapped for inline datalines (first 20 rows of the exported CSV, tab-delimited), libname redirected to a local dir, proc print added to show the result."
+}
